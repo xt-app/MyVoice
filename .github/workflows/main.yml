@@ -10,7 +10,7 @@ jobs:
         with: {gradle-version: '8.7'}
       - name: project
         run: |
-          base64 -d <<'END' | tar xz
+          base64 -di <<'END' | tar xz
           H4sIAAAAAAAAA+xcT3PjRnaf83yKHpRrBdg0hqT+zUoZaymK0nCHIhWSmrGzs1G1gCYJCQS46CYp
           Zqyq7CGVVFJOTq5UcvHFh+wexslWUtlT9quo8gnyEfJeN0ACICBpxpZc2QhliwTwuvt1v3+/97o5
           nAnheH1u9gNqu+zRXVxFuDbW1uQnXOnPYnmj9Ki0vlrcXFvdXC+VHxVL5Y1i+REp3gk3qWvMBQ0I
@@ -130,7 +130,7 @@ jobs:
           wMS7Zn3hhcojoND36OQdIYddtHWRqdGRPSgxAgSPBSN7w4h0FleFDULLIY6XSG4eqU7VYIzoaIrA
           Vb9QHUEops5B5dXmJAmoX4gLXUeQQGDANYRKobQLa8zkDTJO/dDhzY3UKEH1kDuQU68SVo3KokCO
           JzspjYVdqsB8FH4EvwT2xGgX2tmmVjJAU4KSQdg6WlZxHpbOxl7vhNIyV2UlY/SOeoUN6pA3qPhb
-          xAgTTEkV8S1jhqRuWoXRJp5GJ1SUBkQ8Uc4kPODlZop5Kp02K0hCXe1EC/OnjrCQ36qWKgJcFwRI
+                    xAgTTEkV8S1jhqRuWoXRJp5GJ1SUBkQ8Uc4kPODlZop5Kp02K0hCXe1EC/OnjrCQ36qWKgJcFwRI
           ncPlLIUucGejminKKutcRFCw9CO4saTCf4n0mx7zBAzJKrf5ItQdqH0KgZooQ+1nCFURS0OUVgsp
           /WiezQ591oSsdJsJh7uQli1FMntKVcbqkf/1qgrFhnsuF41FcPTHXK4qNPPR48CTZRSkk+EzBiU8
           T0+VKyTroYdbCxH6XRQ5YW2GXBvxIl9TTUzS5tLb+Wz02JUqLz2PHG56DvGv0GTzIIeNyrfp7seQ
@@ -236,4 +236,29 @@ jobs:
           3n0u+VDedvz1gr4LgQqs61QiT5balRae8aqxX3LneOn7b/+OXxUMDO1dcOdSmn5WyM5v9vqHmZyk
           D6WHljGJyD/z/7BVybWqQlmMe9tj/diAB3NaWQSkO+tlvm2tcHgzeTuXo7AjX/z7aQk/VtkfOSy3
           mvtY+sGZLNLshz/4z6w8GrXEjHkTr2n1w52PXX6lNFl++XQ5OzVKaePPb2u+7pTTviLSI7BZ7NT5
-          F09Flk75ED77RPtJXqbmt17VGoc9HjBbNp/1CD6yxTVOZWvceatHSidEdytw1TC0rDpneHm
+          F09Flk75ED77RPtJXqbmt17VGoc9HjBbNp/1CD6yxTVOZWvceatHSidEdytw1TC0rDpneHmnhEy9
+          oEDv9s0rHELcA1qYl3Sv/338tvaqKVM/Jxje51rOdnO+pOefgs/ys7MZy7vPXTv2jFtLqWqz3ebW
+          R0YdL1viPXcejH7xQ+fhAXVTPu7KLq7fllpS3+bcO3Eo5Ffphti76w2Y9eZu9NELb0pa8ela8b9r
+          fAn6dZfsxKTzDXYsu6+laRph5Ov49r95IIdJlrfEp+8HsoRniZv4PZHY2WQydcMH1YNCcTvXr9os
+          z9ZYeXN3VqrI0diIibl/fS/2fr/YZXdq+pyiXm9xQZ1Inx2fLh3vq+BYmlKy0kb2v9UG9aRDZvN7
+          9gi8akjgELu7RS22LU/mp4rwGmbWkMM1L6e+uLbsj/OTf3ctRbzT2r9u0npVe77n3nr7lYvE//ee
+          sl116kX2zGTWvr9b3Q8YP1gyU6KfpzGiP3NfU/kevRKz19EG7z2mLle72lIwdZ13Y+ehM9WTU97u
+          nbfw/r9X8974lSZx+V4T0WHqtT2qlH+479uxLZZpOVMdF7xaOX+px5ejEzlFtsXs8Jm/V+bjxzam
+          dVo3tLzWsKzxZTjH4zxp1gpDq8Mcb7QtDLPrHExWPYnw4dpetMBpSZSQ3aqmLxE/7F4oaHbl/O+O
+          8pWJ+9H+JXB5e05WmulyQwsDQXj5yCliyCLHxJBtoIwQEjUUYxGR0z6WVnZIeMfmgkqfjIknFRz/
+          6/gYOBoYGvDCC0wmRlYGFgVllU22a+5Wuk9LlPBUk7m3aqWt80GfIwGs7C9mzTgouf8PC4emkmvi
+          2Z55fqDSdxSMglEwCkbBKBgFIwkAAICGJQUAyAAA
+          END
+      - name: voice model
+        run: |
+          curl -fL --retry 3 -o m.zip https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
+          unzip -q m.zip
+          mkdir -p app/src/main/assets
+          mv vosk-model-small-en-us-0.15 app/src/main/assets/model
+          date +%s > app/src/main/assets/model/uuid
+      - run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MyVoice-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          
